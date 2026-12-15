@@ -1,0 +1,16 @@
+-- Last updated: 12/15/2026, 10:23:32 PM
+SELECT p.product_id,
+       COALESCE(x.new_price, 10) AS price
+FROM Products p
+LEFT JOIN (
+    SELECT product_id, new_price
+    FROM Products
+    WHERE (product_id, change_date) IN (
+        SELECT product_id, MAX(change_date)
+        FROM Products
+        WHERE change_date <= '2019-08-16'
+        GROUP BY product_id
+    )
+) x
+ON p.product_id = x.product_id
+GROUP BY p.product_id
