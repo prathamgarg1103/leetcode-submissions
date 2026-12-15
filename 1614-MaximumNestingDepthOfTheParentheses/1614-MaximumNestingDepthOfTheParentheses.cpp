@@ -1,0 +1,14 @@
+// Last updated: 12/15/2026, 10:22:24 PM
+class Solution {
+public:
+    int maxDepth(string s) {
+        int count=0;
+        int ans=0;
+        for(int i=0;i<s.size();i++){
+            if(s[i]=='('){
+                count++;
+            ans=max(count,ans);
+            }if(s[i]==')')count--;
+        }return ans;
+    }
+};
