@@ -1,0 +1,16 @@
+// Last updated: 12/15/2026, 10:21:25 PM
+class Solution {
+public:
+    bool canBeIncreasing(vector<int>& nums) {
+        int cnt = 0;
+        for (int i = 0; i < nums.size() - 1; i++) {
+            if (nums[i] >= nums[i + 1]) {
+                cnt++;
+                if (cnt > 1) return false;
+                if (i > 0 && nums[i - 1] >= nums[i + 1]) {
+                    nums[i + 1] = nums[i];
+                }
+            }
+        }return true;
+    }
+};
